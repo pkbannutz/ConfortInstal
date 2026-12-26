@@ -1,7 +1,8 @@
 {
   "buildCommand": "cd confortinstal && npm run build",
-  "outputDirectory": "confortinstal/.next",
+  "outputDirectory": "confortinstal/out",
   "installCommand": "cd confortinstal && npm install",
   "devCommand": "cd confortinstal && npm run dev",
-  "framework": "nextjs"
+  "framework": null,
+  "cleanUrls": true
 }
