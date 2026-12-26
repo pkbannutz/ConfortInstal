@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import House, { type System } from './House';
+import IntroColor from './IntroColor';
+import IntroValve from './IntroValve';
 
 const PHONE = '+40752399616';
 const LABEL = '+40 752 399 616';
@@ -72,7 +74,7 @@ function Pipes() {
   );
 }
 
-export default function SiteV2({ base = '' }: { base?: string }) {
+export default function SiteV2({ base = '', intro = 1 }: { base?: string; intro?: 1 | 2 | 3 }) {
   const src = (n: string) => `${base}/v2-assets/img/${n}.webp`;
   const [svc, setSvc] = useState(-1);
   const [auto, setAuto] = useState(true);
@@ -137,6 +139,7 @@ export default function SiteV2({ base = '' }: { base?: string }) {
       </dialog>
 
       <main>
+        {intro === 1 && (
         <section className="hero">
           <div className="pitch">
             <h1>Instalator autorizat în Iași</h1>
@@ -154,7 +157,10 @@ export default function SiteV2({ base = '' }: { base?: string }) {
             </button>
           </div>
         </section>
-        <dl className="facts">
+        )}
+        {intro === 2 && <IntroValve base={base} cta={<><Wa>Scrie-mi pe WhatsApp</Wa><a className="btn blue" href={`tel:${PHONE}`}>Sună acum</a></>} />}
+        {intro === 3 && <IntroColor base={base} wa={(t, l) => <Wa text={t}>{l}</Wa>} tel={<a className="btn dark" href={`tel:${PHONE}`}>Sună acum</a>} />}
+        <dl className={`facts ${intro > 1 ? 'gap' : ''}`}>
           <div><dt>2 ore</dt><dd>cel mult, până intervin la o urgență în Iași</dd></div>
           <div><dt>30+ ani</dt><dd>de experiență în instalații</dd></div>
           <div><dt>500+</dt><dd>clienți mulțumiți</dd></div>
